@@ -30,8 +30,12 @@ curl -L "YOUR_WEB_APP_URL" -H "Content-Type: application/json" -d '{"token":"YOU
 - 9 leads queued and dispatched in dry run; reruns sent 0.
 - Wrong token rejected, valid reply updated, repeat ignored, bounce escalated.
 - Simulated 49-hour delay escalated L-104 once.
+- Bad JSON rejected and `meeting_booked` updated the lead.
 
 ## Limitations
 - `doPost` was tested inside Apps Script, not over the internet.
 - No live emails were sent.
 - Do not rerun `runTestPipeline()` after outreach starts, as statuses are stored by row.
+- In dry run, DISPATCHED means a simulated send.
+- A row left as SENDING needs a manual check; it is never resent automatically.
+- A failed live SLA digest is not resent.
