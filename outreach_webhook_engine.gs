@@ -1,5 +1,6 @@
 /**
  * 3SVK Week 2: outreach, webhook and SLA engine.
+ * Shares withRetry() and logPipelineRun() from Week 1's workflow.gs in the same Apps Script project.
  */
 
 // Creates the Week 2 columns and tabs, and turns practice mode on
