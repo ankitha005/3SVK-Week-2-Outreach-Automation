@@ -197,7 +197,8 @@ function doPost(e) {
   let data;
   try {
     data = JSON.parse(e.postData.contents);
-  } catch (error) {
+  }    catch (error) {
+    logWebhook("", "", "invalid_json");
     return reply("invalid_json");
   }
 
@@ -384,4 +385,15 @@ function runWeek2Pipeline() {
     logPipelineRun(Utilities.getUuid(), 0, 0, 0, 1,
       "Week 2 failed: " + error.message);
   }
+}
+
+// Tests bad JSON and the meeting_booked event
+function testMoreWebhooks() {
+  const token = PropertiesService.getScriptProperties()
+    .getProperty("WEBHOOK_TOKEN");
+  const booked = { token: token, lead_id: "L-105", event: "meeting_booked" };
+
+  Logger.log(doPost({ postData: { contents: "not json" } }).getContent());
+  Logger.log(doPost({ postData: { contents: JSON.stringify(booked) } })
+    .getContent());
 }
