@@ -145,6 +145,9 @@ function dispatchOutreach() {
         if (!dryRun) {
           const message = messages.find(m => m[0] === rows[i][0]);
           if (!message) throw new Error("No queued message");
+                    // Claim the row first so a crash can't cause a resend
+          leadSheet.getRange(i + 1, 15).setValue("SENDING");
+          SpreadsheetApp.flush();
           withRetry(() =>
             MailApp.sendEmail(testEmail, message[3], message[4]));
           quota--;
